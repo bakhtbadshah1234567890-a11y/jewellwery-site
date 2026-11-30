@@ -1,7 +1,7 @@
 import { useTheme } from '../context/ThemeContext'
 
 export default function ThemeToggle({ showLabel = false, className = '' }) {
-  const { theme, toggleTheme, isDark } = useTheme()
+  const { toggleTheme, isDark } = useTheme()
 
   return (
     <button

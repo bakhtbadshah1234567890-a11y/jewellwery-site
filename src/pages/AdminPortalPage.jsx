@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext.jsx'
 export default function AdminPortalPage() {
   const { user, login } = useAuth()
   const [activeTab, setActiveTab] = useState('overview')
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   // Overview Data
@@ -123,7 +122,6 @@ export default function AdminPortalPage() {
 
   // Initial Data Fetch
   useEffect(() => {
-    setLoading(true)
     Promise.all([
       loadOverview(),
       loadProducts(),
@@ -131,7 +129,7 @@ export default function AdminPortalPage() {
       loadReviews(),
       loadInquiries(),
       loadSubscribers(),
-    ]).finally(() => setLoading(false))
+    ])
   }, [loadOverview, loadProducts, loadOrders, loadReviews, loadInquiries, loadSubscribers])
 
   // One-click demo admin login
