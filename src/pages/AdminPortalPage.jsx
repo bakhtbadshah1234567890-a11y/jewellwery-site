@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../utils/api.js'
+import { api, API_BASE_URL } from '../utils/api.js'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function AdminPortalPage() {
@@ -314,12 +314,12 @@ export default function AdminPortalPage() {
             </div>
 
             <a
-              href="http://localhost:5000/admin"
+              href={API_BASE_URL.replace(/\/api\/?$/, '') || '/'}
               target="_blank"
               rel="noreferrer"
               className="text-xs font-mono bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3.5 py-2 rounded border border-neutral-700 transition"
             >
-              Backend Portal (Port 5000) ↗
+              API Health Status ↗
             </a>
 
             {!user?.role?.includes('admin') && (
@@ -533,7 +533,7 @@ export default function AdminPortalPage() {
                   </p>
                   <div className="space-y-1 text-xs font-mono text-neutral-500">
                     <p>
-                      REST API: <span className="text-neutral-300">http://localhost:5000/api</span>
+                      REST API: <span className="text-neutral-300 break-all">{API_BASE_URL}</span>
                     </p>
                     <p>
                       Database: <span className="text-emerald-400">MongoDB Connected</span>
